@@ -12,7 +12,7 @@ Find and choose the hardware-agent tools in this portfolio.
 
 **What to expect:** A map of the tool family, a recorded example, and links to individual tools.
 
-**Current scope:** A documentation hub with example transcripts; each tool is installed and maintained in its own repository.
+**Current scope:** The hub links to checked examples, the agent benchmark and architecture comparisons. Each tool retains its own repository.
 
 **Start here:** [FIFO walkthrough](examples/end-to-end-demo/README.md).
 
@@ -44,6 +44,16 @@ Find and choose the hardware-agent tools in this portfolio.
 
 This repository is the **landing page** for a family of open-source hardware-agent tools. Shipped items clear the engineering gates below; planned items are sequenced in [ROADMAP.md](./ROADMAP.md) and are not installable yet.
 
+## Engineering case studies
+
+| Study | Demonstration | Limit |
+|---|---|---|
+| [ASIC workflow](https://github.com/zesun33/agentic-asic) | Nominal 2 ns SKY130 counter with extracted timing and a top-level layout comparison | The 10 ns register file missed global-route timing. |
+| [Hardware agents](https://github.com/zesun33/agentic-asic) | Six bounded tasks and 54 scored submissions in `benchmark/` | All three conditions tied with equivalent public observations. |
+| [Spiking network](https://github.com/zesun33/lif-spiking-core) | Buffered event delivery and synchronized mesh timesteps | Higher burst throughput also raised queueing latency. |
+
+These results describe the source repositories. Published releases can have older interfaces. In a sibling checkout of agentic-asic, run `./bin/asic audit results/sky130-counter/run.json` to inspect the preserved example.
+
 ## One-step install (`npm` vs `npx`)
 
 | | |
@@ -69,19 +79,19 @@ These are agent-facing tools: MCP servers, agent skills, and CLIs that any moder
 |---|---|---|---|
 | [`eda-docker-images`](https://github.com/zesun33/eda-docker-images) | Docker · Podman | Shared Verilog / SPICE / FPGA / ASIC images on public GHCR (`ghcr.io/zesun33/...`). | ✅ Shipped |
 | [`eda-devcontainer`](https://github.com/zesun33/eda-devcontainer) | Dev Containers | VS Code / Cursor profiles on top of those images. | ✅ Shipped |
-| [`mcp-verilog`](https://github.com/zesun33/mcp-verilog) | TypeScript · MCP | Lint, compile, simulate, VCD summaries, Verilator coverage, testbench generation. | ✅ Shipped (v0.2.1) |
+| [`mcp-verilog`](https://github.com/zesun33/mcp-verilog) | TypeScript · MCP | Lint, compile, simulate, VCD summaries, Verilator coverage, testbench generation. | Verified from source |
 | [`hw-agent-skills`](https://github.com/zesun33/hw-agent-skills) | Markdown · Skills | 8 portable skills (rtl-reviewer, synthesis-triage, kernel-roofline, asic-flow-operator, formal-operator, signoff-operator, fpga-operator). | ✅ Shipped |
 | [`mcp-cocotb`](https://github.com/zesun33/mcp-cocotb) | TypeScript · MCP | Run cocotb testbenches, collect results, and surface failing assertions. | ✅ Shipped |
 | [`mcp-yosys`](https://github.com/zesun33/mcp-yosys) | TypeScript · MCP | Synthesize RTL, return cell count, hierarchy, and warnings as structured JSON. | ✅ Shipped |
 | [`mcp-rtl-review`](https://github.com/zesun33/mcp-rtl-review) | TypeScript · MCP | Static RTL review (width mismatches, missing resets, blocking vs non-blocking). | ✅ Shipped |
 | [`mcp-openroad`](https://github.com/zesun33/mcp-openroad) | TypeScript · MCP | Floorplan, place, CTS, PDN, route, STA (Nangate45 + Sky130). | ✅ Shipped (v0.2.4) |
 | [`mcp-gds`](https://github.com/zesun33/mcp-gds) | TypeScript · MCP | GDSII stream-out, KLayout DRC smoke, Netgen LVS, Magic extraction. | ✅ Shipped |
-| [`mcp-formal`](https://github.com/zesun33/mcp-formal) | TypeScript · MCP | SymbiYosys BMC/prove (smtbmc+z3) with honest 5-state verdicts. | ✅ Shipped |
+| [`mcp-formal`](https://github.com/zesun33/mcp-formal) | TypeScript · MCP | SymbiYosys BMC/prove (smtbmc+z3) with distinct bounded and inductive verdicts. | ✅ Shipped |
 | [`mcp-fpga`](https://github.com/zesun33/mcp-fpga) | TypeScript · MCP | iCE40/ECP5 synth, nextpnr P&R, bitstream packing, iceprog/openFPGALoader. | ✅ Shipped |
 | [`mcp-spice`](https://github.com/zesun33/mcp-spice) | TypeScript · MCP | ngspice batch simulate + `.meas` JSON. | ✅ Shipped |
 | [`hw-agent-scaffold`](https://github.com/zesun33/hw-agent-scaffold) | Node · npx | One-step: `npx @zesun33/create-hw-agent` scaffolds RTL + all MCP servers. | ✅ Shipped |
 | [`kernel-forge`](https://github.com/zesun33/kernel-forge) | Python CLI · CUDA | Developer CLI with portable CUDA device selection, microbenchmarking, and modeled Roofline analysis. Measured GEMM comparisons: [results](https://github.com/zesun33/cuda-gemm-optimization/blob/main/BENCHMARKS.md). | ✅ Shipped |
-| [`agentic-asic`](https://github.com/zesun33/agentic-asic) | Python CLI · MCP Client | Autonomous silicon compilation: RTL → review → simulate → formal → synth → P&R → GDS/LVS signoff, plus an FPGA track. Sky130 scale vehicle LVS-matched. | ✅ Shipped (v0.2.1) |
+| [`agentic-asic`](https://github.com/zesun33/agentic-asic) | Python CLI · MCP Client | EDA orchestration, evidence audit, fixed-clock exploration and blinded RTL repairs. The SKY130 counter has an extracted timing report and top-level LVS evidence. | Verified from source |
 | [`gh-actions-for-hw`](https://github.com/zesun33/gh-actions-for-hw) | GitHub Actions | Reusable hardware CI composites on GHCR EDA images (lint, sim, cocotb, yosys, OpenROAD, ngspice). | ✅ Shipped |
 
 Legend: 🚧 Building · 📋 Planned · ✅ Shipped · ⛔ Blocked
@@ -186,9 +196,9 @@ The systems projects include measured implementations, unfinished exercises, and
 
 | Repo | Topic |
 |---|---|
-| [`cuda-gemm-optimization`](https://github.com/zesun33/cuda-gemm-optimization) | Checked naive/tiled/strict FP32 cuBLAS comparison with recorded measurements. |
-| [`cuda-memory-benchmark`](https://github.com/zesun33/cuda-memory-benchmark) | Memory notes and a TODO bandwidth exercise; further access-pattern cases are planned. |
-| [`parallel-computing-lab`](https://github.com/zesun33/parallel-computing-lab) | Two OpenMP exercises; parallel sections must be uncommented. MPI/GEMM are planned. |
+| [`cuda-gemm-optimization`](https://github.com/zesun33/cuda-gemm-optimization) | Five FP32 kernels compared on the RTX A5000, including register tiling and cuBLAS. |
+| [`cuda-memory-benchmark`](https://github.com/zesun33/cuda-memory-benchmark) | Stride and block size study with 480 recorded copy measurements. |
+| [`parallel-computing-lab`](https://github.com/zesun33/parallel-computing-lab) | Three checked OpenMP exercises covering thread creation, parallel loops and reductions. |
 | [`resnet-tensorrt-bench`](https://github.com/zesun33/resnet-tensorrt-bench) | Roadmap for a future FP32/FP16/INT8 inference study; no implementation yet. |
 | [`triton-flash-attention-lite`](https://github.com/zesun33/triton-flash-attention-lite) | Roadmap for tiled attention and online softmax; no kernel yet. |
 

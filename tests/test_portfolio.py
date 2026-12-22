@@ -82,6 +82,7 @@ class ReadmeStructure(unittest.TestCase):
             "kernel-forge",
             "agentic-asic",
             # supporting / existing
+            "lif-spiking-core",
             "cuda-gemm-optimization",
             "cuda-memory-benchmark",
             "parallel-computing-lab",

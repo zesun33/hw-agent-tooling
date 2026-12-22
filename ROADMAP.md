@@ -86,9 +86,9 @@ Exit condition: `asic demo` produces real DEF+GDS artifacts with a clean DRC smo
 
 - [x] `mcp-openroad` v0.2.3: Sky130 PDN **before place**, CTS `clkbuf_16/8/4`, routing layers / wire RC, fail on 0 signal wires, `timedOut`.
 - [x] `agentic-asic` v0.2.1: SDC period rewrite per heal, 0.5 ns timing floor, 90 min Sky130 P&R timeout, `regfile32x32` fixture.
-- [x] Live Sky130 full-loop on `regfile32x32`: 4094 cells, WNS 0.00 @ 10.05 ns, 4216/4216 nets routed, Magic extract + Netgen **LVS match**.
+- [ ] Revalidate the 32×32 register file at 10 ns. The previous 10.05 ns result used changed constraints and lacked reliable top-level LVS evidence. The revised exporter checks all 4,094 mapped instances.
 
-Exit condition: a flop-scale Sky130 design closes timing and LVS through the orchestrator. (Completed)
+The 2 ns counter has passed nominal extracted timing and a powered, top-level LVS comparison. The register file remains a separate milestone.
 
 ## Phase 5 — Optional research track
 
