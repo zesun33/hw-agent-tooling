@@ -192,15 +192,15 @@ Code that demonstrates the underlying competence the agent tools sit on.
 
 ## Existing Systems Work
 
-The systems projects include measured implementations, unfinished exercises, and roadmap stubs. Choose based on the current artifacts below.
+The CUDA benchmarks report measured performance. OpenMP tests check correctness. The TensorRT and Triton designs specify the next comparisons.
 
 | Repo | Topic |
 |---|---|
 | [`cuda-gemm-optimization`](https://github.com/zesun33/cuda-gemm-optimization) | Five FP32 kernels compared on the RTX A5000, including register tiling and cuBLAS. |
 | [`cuda-memory-benchmark`](https://github.com/zesun33/cuda-memory-benchmark) | Stride and block size study with 480 recorded copy measurements. |
-| [`parallel-computing-lab`](https://github.com/zesun33/parallel-computing-lab) | Three checked OpenMP exercises covering thread creation, parallel loops and reductions. |
-| [`resnet-tensorrt-bench`](https://github.com/zesun33/resnet-tensorrt-bench) | Roadmap for a future FP32/FP16/INT8 inference study; no implementation yet. |
-| [`triton-flash-attention-lite`](https://github.com/zesun33/triton-flash-attention-lite) | Roadmap for tiled attention and online softmax; no kernel yet. |
+| [`parallel-computing-lab`](https://github.com/zesun33/parallel-computing-lab) | Three OpenMP programs testing thread creation, parallel loops and reductions. |
+| [`resnet-tensorrt-bench`](https://github.com/zesun33/resnet-tensorrt-bench) | Benchmark design for FP32, FP16 and INT8 inference. |
+| [`triton-flash-attention-lite`](https://github.com/zesun33/triton-flash-attention-lite) | Proposed benchmark for tiled attention and online softmax. |
 
 ---
 
